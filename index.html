@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แลกเปลี่ยน USDT / THB</title>
 
     <!-- SVG Definitions -->
@@ -511,6 +511,85 @@
             border-left: 3px solid var(--accent-primary);
         }
 
+
+        /* Contact options */
+        .contact-card {
+            margin-top: 16px;
+            padding: 20px;
+            background: rgba(30, 35, 41, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .contact-heading {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .contact-description {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contact-link:hover {
+            background: var(--bg-tertiary);
+            border-color: rgba(252, 213, 53, 0.3);
+        }
+
+        .contact-link:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 3px;
+        }
+
+        .contact-icon {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .contact-icon.line { background: #06c755; }
+        .contact-icon.telegram { background: #2aabee; }
+        .contact-icon svg { width: 22px; height: 22px; fill: currentColor; }
+        .contact-text { min-width: 0; }
+        .contact-name { display: block; font-size: 13px; font-weight: 700; }
+        .contact-id { display: block; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
+        .contact-arrow { margin-left: auto; color: var(--text-secondary); font-size: 15px; }
+
+        @media (max-width: 440px) {
+            .contact-arrow { display: none; }
+        }
+
+        @media (max-width: 340px) {
+            .contact-links { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 380px) {
             .currency-input {
                 font-size: 26px;
@@ -612,6 +691,28 @@
                 <span class="detail-value highlight" id="finalResult">0.00 THB</span>
             </div>
         </div>
+
+        <!-- Contact options -->
+        <section class="contact-card" aria-labelledby="contactHeading">
+            <h2 class="contact-heading" id="contactHeading">ติดต่อเรา</h2>
+            <p class="contact-description">สอบถามข้อมูลหรือติดต่อเพื่อแลกเปลี่ยน</p>
+            <div class="contact-links">
+                <a class="contact-link" href="https://line.me/ti/p/OgqWxYJxWj" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ LINE ID thesun6399 (เปิดหน้าต่างใหม่)">
+                    <span class="contact-icon line" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.6 7.1 8.4 7.8.3.1.7.2.8.5.1.2.1.5 0 .7l-.2 1.2c-.1.4-.3 1.5 1 .9 1.3-.5 7.2-4.2 9.8-7.2C23.3 13.6 24 12.4 24 11c0-4.4-4.5-8-10-8h-2zm-5 5.5c.3 0 .5.2.5.5v4h1.8c.3 0 .5.2.5.5s-.2.5-.5.5H7c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5zm4.2 0c.3 0 .5.2.5.5v4.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5zm1.8 0c.2 0 .3.1.4.2l2.1 2.9V9c0-.3.2-.5.5-.5s.5.2.5.5v4.5c0 .2-.1.4-.3.5-.2.1-.4 0-.5-.2l-2.2-2.9v2.6c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5zm5.1 0h2.3c.3 0 .5.2.5.5s-.2.5-.5.5h-1.8v1.3h1.8c.3 0 .5.2.5.5s-.2.5-.5.5h-1.8V13h1.8c.3 0 .5.2.5.5s-.2.5-.5.5h-2.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5z"/></svg>
+                    </span>
+                    <span class="contact-text"><span class="contact-name">LINE</span><span class="contact-id">thesun6399</span></span>
+                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="contact-link" href="https://t.me/thesun639" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ Telegram ID thesun639 (เปิดหน้าต่างใหม่)">
+                    <span class="contact-icon telegram" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M21.7 4.3 18.5 19c-.2 1-.8 1.2-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9-8.1c.4-.4-.1-.6-.6-.3L6.2 12.5l-4.8-1.5c-1-.3-1-1 .2-1.4l18.8-7.2c.9-.3 1.7.2 1.3 1.9z"/></svg>
+                    </span>
+                    <span class="contact-text"><span class="contact-name">Telegram</span><span class="contact-id">@thesun639</span></span>
+                    <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
     </div>
 
     <!-- Transaction Fee Modal -->
