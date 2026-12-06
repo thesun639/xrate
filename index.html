@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>แลกเปลี่ยน USDT / THB</title>
+
+    <!-- SVG Definitions -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <!-- USDT Icon -->
+        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" id="svgrepo-367256">
+            <g fill="none" fill-rule="evenodd">
+                <circle cx="16" cy="16" r="16" fill="#26A17B" />
+                <path fill="#FFF"
+                    d="M17.922 17.383v-.002c-.11.008-.677.042-1.942.042-1.01 0-1.721-.03-1.971-.042v.003c-3.888-.171-6.79-.848-6.79-1.658 0-.809 2.902-1.486 6.79-1.66v2.644c.254.018.982.061 1.988.061 1.207 0 1.812-.05 1.925-.06v-2.643c3.88.173 6.775.85 6.775 1.658 0 .81-2.895 1.485-6.775 1.657m0-3.59v-2.366h5.414V7.819H8.595v3.608h5.414v2.365c-4.4.202-7.709 1.074-7.709 2.118 0 1.044 3.309 1.915 7.709 2.118v7.582h3.913v-7.584c4.393-.202 7.694-1.073 7.694-2.116 0-1.043-3.301-1.914-7.694-2.117" />
+            </g>
+        </symbol>
+
+        <!-- THB Icon -->
+        <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" id="svgrepo-6532">
+            <g fill="currentColor">
+                <path
+                    d="M110,0C49.346,0,0,49.346,0,110s49.346,110,110,110s110-49.346,110-110S170.654,0,110,0z M110,210   c-55.14,0-100-44.86-100-100S54.86,10,110,10s100,44.86,100,100S165.14,210,110,210z" />
+                <path
+                    d="M110,19.5c-49.902,0-90.5,40.598-90.5,90.5s40.598,90.5,90.5,90.5s90.5-40.598,90.5-90.5S159.902,19.5,110,19.5z    M110,197.5c-48.248,0-87.5-39.252-87.5-87.5S61.752,22.5,110,22.5s87.5,39.252,87.5,87.5S158.248,197.5,110,197.5z" />
+                <path
+                    d="M147.623,86.373c0-15.321-11.914-27.902-26.962-28.989v12.06c8.419,1.046,14.962,8.232,14.962,16.929   s-6.542,15.883-14.962,16.929v12.29c8.419,1.046,14.962,8.232,14.962,16.929s-6.542,15.883-14.962,16.929v12.06   c15.048-1.087,26.962-13.668,26.962-28.989c0-9.391-4.475-17.755-11.404-23.074C143.148,104.128,147.623,95.764,147.623,86.373z" />
+                <polygon
+                    points="104.661,149.595 95.699,149.595 95.699,115.447 104.661,115.447 104.661,103.447 95.699,103.447 95.699,69.299    104.661,69.299 104.661,57.299 83.699,57.299 83.699,161.595 104.661,161.595  " />
+                <rect x="107.661" y="50.564" width="10" height="118.871" />
+            </g>
+        </symbol>
+    </svg>
+
+    <style>
+        :root {
+            --bg-primary: #0b0e11;
+            --bg-secondary: #1e2329;
+            --bg-tertiary: #2b3139;
+            --accent-primary: #fcd535;
+            --accent-usdt: #26a17b;
+            --accent-thb: #a855f7;
+            --text-primary: #eaecef;
+            --text-secondary: #848e9c;
+            --text-tertiary: #5e6673;
+            --success: #0ecb81;
+            --danger: #f6465d;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 50% 0%, #1a1f2e 0%, var(--bg-primary) 60%);
+            color: var(--text-primary);
+            /* Added Noto Sans Thai for beautiful Thai typography */
+            font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 8px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #b0b8c1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(14, 203, 129, 0.1);
+            color: var(--success);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(14, 203, 129, 0.2);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .swap-card {
+            background: rgba(30, 35, 41, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .currency-box {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: background 0.2s, border-color 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .currency-box:focus-within {
+            background: #252b33;
+            border-color: rgba(252, 213, 53, 0.3);
+        }
+
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .box-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .max-btn {
+            background: rgba(252, 213, 53, 0.1);
+            color: var(--accent-primary);
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .max-btn:hover {
+            background: rgba(252, 213, 53, 0.2);
+        }
+
+        .currency-input-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .currency-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-tertiary);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: default;
+            flex-shrink: 0;
+        }
+
+        .currency-icon-svg {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .thb-svg {
+            color: var(--accent-thb);
+        }
+
+        .currency-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .currency-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 32px;
+            font-weight: 700;
+            text-align: right;
+            width: 100%;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .currency-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .currency-input[readonly] {
+            color: var(--text-secondary);
+            cursor: default;
+        }
+
+        /* Swap Divider - Now has proper spacing between fields */
+        .swap-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 0;
+            /* Creates clear, distinct space between USDT and THB fields */
+            position: relative;
+            z-index: 10;
+        }
+
+        .swap-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 3px solid var(--bg-secondary);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            /* Completely unclickable */
+        }
+
+        .swap-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .details-card {
+            margin-top: 16px;
+            background: rgba(30, 35, 41, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 4px;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .detail-value.highlight {
+            color: var(--success);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .info-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid var(--text-tertiary);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .info-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: rgba(252, 213, 53, 0.1);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        @media (min-width: 640px) {
+            .modal-overlay {
+                align-items: center;
+            }
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 420px;
+            background: #1e2329;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            padding: 24px;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (min-width: 640px) {
+            .modal {
+                border-radius: var(--radius-lg);
+                transform: translateY(20px) scale(0.95);
+            }
+        }
+
+        .modal-overlay.show .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(246, 70, 93, 0.2);
+            color: var(--danger);
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            font-size: 14px;
+        }
+
+        .fee-table th {
+            padding: 0 12px 8px;
+            color: var(--text-tertiary);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fee-table th:last-child {
+            text-align: right;
+        }
+
+        .fee-table td {
+            padding: 14px 12px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .fee-table td:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .fee-table td:last-child {
+            border-radius: 0 10px 10px 0;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .fee-table tr.current td {
+            background: rgba(252, 213, 53, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(252, 213, 53, 0.2);
+        }
+
+        .fee-table tr.current td:first-child {
+            border-right: none;
+        }
+
+        .fee-table tr.current td:last-child {
+            border-left: none;
+        }
+
+        .current-badge {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--accent-primary);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            vertical-align: middle;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-note {
+            margin-top: 20px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.6;
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        @media (max-width: 380px) {
+            .currency-input {
+                font-size: 26px;
+            }
+
+            .currency-selector {
+                padding: 6px 10px;
+            }
+
+            .currency-name {
+                font-size: 16px;
+            }
+
+            .swap-card {
+                padding: 8px;
+            }
+
+            .currency-box {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>แลกเปลี่ยน</h1>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText">กำลังเชื่อมต่อ...</span>
+            </div>
+        </div>
+
+        <!-- Main Swap Card -->
+        <div class="swap-card">
+            <!-- USDT Input -->
+            <div class="currency-box">
+                <div class="box-header">
+                    <span class="box-label">คุณจ่าย</span>
+                    <button class="max-btn" id="maxBtn" type="button">สูงสุด</button>
+                </div>
+                <div class="currency-input-row">
+                    <div class="currency-selector">
+                        <svg class="currency-icon-svg" aria-hidden="true">
+                            <use href="#svgrepo-367256" />
+                        </svg>
+                        <span class="currency-name">USDT</span>
+                    </div>
+                    <input type="number" id="usdtAmount" class="currency-input" value="1" min="0" step="any"
+                        placeholder="0.00" autocomplete="off" inputmode="decimal">
+                </div>
+            </div>
+
+            <!-- Swap Divider (Clear spacing, non-interactive) -->
+            <div class="swap-divider">
+                <div class="swap-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- THB Output -->
+            <div class="currency-box">
+                <div class="box-header">
+                    <span class="box-label">คุณได้รับ</span>
+                </div>
+                <div class="currency-input-row">
+                    <div class="currency-selector">
+                        <svg class="currency-icon-svg thb-svg" aria-hidden="true">
+                            <use href="#svgrepo-6532" />
+                        </svg>
+                        <span class="currency-name">THB</span>
+                    </div>
+                    <input type="text" id="thbAmount" class="currency-input" placeholder="0.00" readonly tabindex="-1">
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-card">
+            <div class="detail-row">
+                <span class="detail-label">อัตราแลกเปลี่ยน</span>
+                <span class="detail-value" id="rateDisplay">1 USDT ≈ 0.00 THB</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">
+                    ค่าธรรมเนียม
+                    <button type="button" class="info-btn" id="feeInfoBtn" aria-label="ดูรายละเอียดค่าธรรมเนียม"
+                        title="ดูรายละเอียดค่าธรรมเนียม">i</button>
+                </span>
+                <span class="detail-value" id="percentageDisplay">5%</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">จำนวนเงินสุทธิ</span>
+                <span class="detail-value highlight" id="finalResult">0.00 THB</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Fee Modal -->
+    <div class="modal-overlay" id="feeModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">รายละเอียดค่าธรรมเนียม</h3>
+                <button type="button" class="modal-close" id="closeModal" aria-label="ปิด">&times;</button>
+            </div>
+            <p class="modal-description">
+                ค่าธรรมเนียมจะถูกคำนวณโดยอัตโนมัติจากยอดธุรกรรม THB รวมของคุณ
+                ยอดธุรกรรมที่สูงกว่าจะได้รับอัตราค่าธรรมเนียมที่ต่ำลง
+            </p>
+            <table class="fee-table">
+                <thead>
+                    <tr>
+                        <th>ยอดธุรกรรม</th>
+                        <th>อัตราค่าธรรมเนียม</th>
+                    </tr>
+                </thead>
+                <tbody id="feeTableBody">
+                    <!-- Generated by JS -->
+                </tbody>
+            </table>
+            <div class="modal-note">
+                <strong>หมายเหตุ:</strong> ระบบจะเลือกอัตราค่าธรรมเนียมโดยอัตโนมัติตามยอดธุรกรรม THB
+                รวมของคุณก่อนหักค่าธรรมเนียม
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================
+           CONFIGURATION
+        ===================================== */
+        const CONFIG = {
+            api: "https://api.binance.com/api/v3/ticker/price?symbol=USDTTHB",
+            fixedDeduction: 1.50,
+            refreshInterval: 25000,
+            feeTiers: [
+                { min: 0, fee: 5 },
+                { min: 100000, fee: 4.5 },
+                { min: 300000, fee: 4 },
+                { min: 500000, fee: 3.5 },
+                { min: 1000000, fee: 3 }
+            ]
+        };
+
+        /* =====================================
+           STATE
+        ===================================== */
+        let marketPrice = 0;
+
+        const usdtAmount = document.getElementById("usdtAmount");
+        const thbAmount = document.getElementById("thbAmount");
+        const percentageDisplay = document.getElementById("percentageDisplay");
+        const finalResult = document.getElementById("finalResult");
+        const rateDisplay = document.getElementById("rateDisplay");
+        const statusText = document.getElementById("statusText");
+        const statusBadge = document.getElementById("statusBadge");
+
+        const feeModal = document.getElementById("feeModal");
+        const feeInfoBtn = document.getElementById("feeInfoBtn");
+        const closeModalBtn = document.getElementById("closeModal");
+        const feeTableBody = document.getElementById("feeTableBody");
+        const maxBtn = document.getElementById("maxBtn");
+
+        /* =====================================
+           HELPERS
+        ===================================== */
+        function formatNumber(value, decimals = 2) {
+            if (!Number.isFinite(value)) return "0.00";
+            return value.toLocaleString("en-US", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function formatAmount(value) {
+            if (value === 0) return "0";
+            return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        }
+
+        function getExchangeRate() {
+            return Math.max(0, marketPrice - CONFIG.fixedDeduction);
+        }
+
+        function getTransactionFee(amount) {
+            let fee = 5;
+            for (const tier of CONFIG.feeTiers) {
+                if (amount >= tier.min) fee = tier.fee;
+            }
+            return fee;
+        }
+
+        function getValidAmount(input) {
+            const value = Number(input.value);
+            return Number.isFinite(value) && value >= 0 ? value : 0;
+        }
+
+        /* =====================================
+           MODAL LOGIC
+        ===================================== */
+        function renderFeeTable() {
+            const currentTHB = marketPrice ? getValidAmount(usdtAmount) * getExchangeRate() : 0;
+            const currentFee = getTransactionFee(currentTHB);
+            feeTableBody.innerHTML = "";
+
+            CONFIG.feeTiers.forEach((tier, index) => {
+                const nextTier = CONFIG.feeTiers[index + 1];
+                const isCurrent = currentFee === tier.fee && currentTHB >= tier.min && (!nextTier || currentTHB < nextTier.min);
+
+                const row = document.createElement("tr");
+                if (isCurrent) row.classList.add("current");
+
+                const amountCell = document.createElement("td");
+                amountCell.textContent = `${formatAmount(tier.min)} THB${tier.min === 0 ? '+' : ' - ' + formatAmount(nextTier ? nextTier.min - 1 : '∞')}`;
+
+                const feeCell = document.createElement("td");
+                feeCell.textContent = tier.fee + "%";
+
+                if (isCurrent) {
+                    const badge = document.createElement("span");
+                    badge.className = "current-badge";
+                    badge.textContent = "ใช้งานอยู่";
+                    feeCell.appendChild(badge);
+                }
+
+                row.appendChild(amountCell);
+                row.appendChild(feeCell);
+                feeTableBody.appendChild(row);
+            });
+        }
+
+        function openFeeModal() {
+            renderFeeTable();
+            feeModal.classList.add("show");
+            feeModal.setAttribute("aria-hidden", "false");
+            closeModalBtn.focus();
+        }
+
+        function closeFeeModal() {
+            feeModal.classList.remove("show");
+            feeModal.setAttribute("aria-hidden", "true");
+            feeInfoBtn.focus();
+        }
+
+        feeInfoBtn.addEventListener("click", openFeeModal);
+        closeModalBtn.addEventListener("click", closeFeeModal);
+        feeModal.addEventListener("click", (e) => { if (e.target === feeModal) closeFeeModal(); });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && feeModal.classList.contains("show")) closeFeeModal();
+        });
+
+        /* =====================================
+           API & CALCULATION
+        ===================================== */
+        async function fetchPrice() {
+            statusText.textContent = "กำลังอัปเดต...";
+            statusBadge.style.opacity = "0.7";
+
+            try {
+                const response = await fetch(CONFIG.api, { cache: "no-store" });
+                if (!response.ok) throw new Error("API Error");
+
+                const data = await response.json();
+                const price = Number(data.price);
+
+                if (!Number.isFinite(price) || price <= CONFIG.fixedDeduction) {
+                    throw new Error("Invalid price");
+                }
+
+                marketPrice = price;
+                calculate();
+
+                statusText.textContent = "ออนไลน์";
+                statusBadge.style.opacity = "1";
+                statusBadge.style.background = "rgba(14, 203, 129, 0.1)";
+                statusBadge.style.color = "var(--success)";
+                statusBadge.style.borderColor = "rgba(14, 203, 129, 0.2)";
+
+            } catch (error) {
+                console.error(error);
+                statusText.textContent = "ออฟไลน์";
+                statusBadge.style.background = "rgba(246, 70, 93, 0.1)";
+                statusBadge.style.color = "var(--danger)";
+                statusBadge.style.borderColor = "rgba(246, 70, 93, 0.2)";
+            }
+        }
+
+        function calculate() {
+            if (!marketPrice) return;
+
+            const usdt = getValidAmount(usdtAmount);
+            const rate = getExchangeRate();
+            const grossTHB = usdt * rate;
+            const percentage = getTransactionFee(grossTHB);
+            const feeAmount = grossTHB * (percentage / 100);
+            const final = grossTHB - feeAmount;
+
+            thbAmount.value = formatNumber(grossTHB);
+            percentageDisplay.textContent = percentage + "%";
+            finalResult.textContent = formatNumber(final) + " THB";
+            rateDisplay.textContent = `1 USDT ≈ ${formatNumber(rate)} THB`;
+
+            if (feeModal.classList.contains("show")) {
+                renderFeeTable();
+            }
+        }
+
+        /* =====================================
+           EVENTS
+        ===================================== */
+        usdtAmount.addEventListener("input", calculate);
+
+        maxBtn.addEventListener("click", () => {
+            usdtAmount.value = "1000"; // Example default max
+            usdtAmount.dispatchEvent(new Event("input"));
+        });
+
+        /* =====================================
+           INIT
+        ===================================== */
+        fetchPrice();
+        setInterval(fetchPrice, CONFIG.refreshInterval);
+        calculate();
+    </script>
+</body>
+
+</html>
